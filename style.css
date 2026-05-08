@@ -1,0 +1,289 @@
+/* style.css */
+/* going for that old internet tool vibe, warm and slightly retro */
+
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* --- variables --- */
+:root {
+  --bg:          #f5ede0;
+  --card-bg:     #fdf6ec;
+  --border:      #c9a87c;
+  --border-dark: #a07040;
+  --text:        #3a2a1a;
+  --text-muted:  #7a5c3c;
+  --accent:      #b85c38;
+  --accent-dark: #8f3e20;
+  --btn-text:    #fdf6ec;
+  --cat-active:  #b85c38;
+  --shadow:      rgba(90, 50, 10, 0.18);
+  --output-bg:   #fef9f2;
+  --grain-opacity: 0.04;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  background-color: var(--bg);
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  /* subtle grain texture using a pseudo pattern */
+  position: relative;
+}
+
+/* grain overlay on the whole page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+  opacity: var(--grain-opacity);
+}
+
+/* ---- header ---- */
+.site-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.site-header h1 {
+  font-family: 'Special Elite', serif;
+  font-size: 2.4rem;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.site-header p.tagline {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-style: italic;
+  letter-spacing: 0.04em;
+}
+
+/* ---- main card ---- */
+.card {
+  width: 100%;
+  max-width: 620px;
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  padding: 2rem 2.2rem;
+  box-shadow:
+    0 2px 0 var(--border),
+    0 6px 24px var(--shadow),
+    inset 0 1px 0 rgba(255,255,255,0.6);
+  position: relative;
+}
+
+/* little corner decorations */
+.card::before,
+.card::after {
+  content: "+";
+  position: absolute;
+  font-family: 'Special Elite', serif;
+  font-size: 1.1rem;
+  color: var(--border);
+  line-height: 1;
+}
+.card::before { top: 8px; left: 12px; }
+.card::after  { top: 8px; right: 12px; }
+
+/* ---- section labels ---- */
+.section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 0.3rem;
+}
+
+/* ---- category buttons ---- */
+.categories {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.6rem;
+}
+
+.category-btn {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.82rem;
+  padding: 0.38rem 0.9rem;
+  border: 1.5px solid var(--border-dark);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.category-btn:hover {
+  background: rgba(184, 92, 56, 0.08);
+  border-color: var(--accent);
+}
+
+.category-btn.active {
+  background: var(--cat-active);
+  color: var(--btn-text);
+  border-color: var(--accent-dark);
+}
+
+/* ---- generate button ---- */
+.generate-wrap {
+  margin-bottom: 1.6rem;
+}
+
+#generate-btn {
+  font-family: 'Special Elite', serif;
+  font-size: 1rem;
+  padding: 0.65rem 1.8rem;
+  background: var(--accent);
+  color: var(--btn-text);
+  border: 2px solid var(--accent-dark);
+  border-radius: 2px;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  box-shadow: 3px 3px 0 var(--accent-dark);
+  transition: box-shadow 0.1s, transform 0.1s;
+  width: 100%;
+}
+
+#generate-btn:hover {
+  background: var(--accent-dark);
+}
+
+#generate-btn:active {
+  box-shadow: 1px 1px 0 var(--accent-dark);
+  transform: translate(2px, 2px);
+}
+
+/* ---- output area ---- */
+.output-wrap {
+  margin-bottom: 1.2rem;
+}
+
+#excuse-output {
+  width: 100%;
+  min-height: 90px;
+  background: var(--output-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 2px;
+  padding: 1rem 1.1rem;
+  font-family: 'Courier Prime', monospace;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  /* no transitions on the element itself, handled by class */
+}
+
+#excuse-output.fade-out {
+  opacity: 0;
+  transition: opacity 0.18s ease-out;
+}
+
+#excuse-output.fade-in {
+  opacity: 1;
+  transition: opacity 0.25s ease-in;
+}
+
+/* ---- copy button ---- */
+#copy-btn {
+  display: none;
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.78rem;
+  padding: 0.28rem 0.8rem;
+  background: transparent;
+  border: 1px solid var(--border-dark);
+  border-radius: 2px;
+  color: var(--text-muted);
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  margin-top: 0.5rem;
+  transition: background 0.12s, color 0.12s;
+}
+
+#copy-btn:hover {
+  background: rgba(184, 92, 56, 0.08);
+  color: var(--text);
+}
+
+#copy-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ---- divider ---- */
+.divider {
+  border: none;
+  border-top: 1px dashed var(--border);
+  margin: 1.4rem 0 1rem;
+}
+
+/* ---- footer area inside card ---- */
+.card-footer {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+/* ---- site footer ---- */
+.site-footer {
+  margin-top: 1.6rem;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+/* ---- responsive ---- */
+@media (max-width: 480px) {
+  .site-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .card {
+    padding: 1.4rem 1.2rem;
+  }
+
+  #generate-btn {
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+  }
+
+  #excuse-output {
+    font-size: 0.93rem;
+    min-height: 80px;
+  }
+
+  .categories {
+    gap: 0.4rem;
+  }
+
+  .category-btn {
+    font-size: 0.78rem;
+    padding: 0.32rem 0.7rem;
+  }
+}

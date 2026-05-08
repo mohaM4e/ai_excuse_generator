@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Excuse Generator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>AI Excuse Generator</h1>
+    <p class="tagline">for when the truth is not an option</p>
+  </header>
+
+  <main>
+    <div class="card">
+
+      <p class="section-label">Category</p>
+      <div class="categories">
+        <button class="category-btn active" data-category="school">School</button>
+        <button class="category-btn" data-category="parents">Parents</button>
+        <button class="category-btn" data-category="other">Other</button>
+      </div>
+
+      <div class="generate-wrap">
+        <button id="generate-btn">Generate Excuse</button>
+      </div>
+
+      <p class="section-label">Your Excuse</p>
+      <div class="output-wrap">
+        <div id="excuse-output">Click the button above to generate an excuse.</div>
+        <button id="copy-btn">Copy</button>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="card-footer">
+        <span id="excuse-count"></span>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    made for fun &mdash; use responsibly (or don't)
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
